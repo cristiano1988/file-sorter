@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  file_sorter:
+    build: .
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # You should mount your host directories to these mapping folders
+      # Example: /path/to/my/host/source:/app/source
+      # Adjust depending on what's configured in .env SOURCE_DIRS and TARGET_DIR
+      # The below is just a standard example
+      - ./data/sources:/app/source
+      - ./data/target:/app/target
+    # Optional: If you want to keep the container running or just run and exit
+    # Restart policy
+    restart: "no"
